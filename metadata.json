@@ -1,0 +1,8 @@
+{
+  "name": "Remix BlepNet",
+  "description": "Сучасна соціальна мережа-мікроблог для української фуррі-спільноти: пости, історії, особисті повідомлення, теги та модерація.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

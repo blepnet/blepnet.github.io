@@ -1,0 +1,386 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "Noto Color Emoji", monospace;
+    --blep-bg: #ffffff;
+    --blep-surface: #ffffff;
+    --blep-surface-subtle: #f8fafc;
+    --blep-fg: #0f172a;
+    --blep-fg-muted: #64748b;
+    --blep-border: #e2e8f0;
+    --blep-accent: #0ea5e9;
+    --blep-accent-hover: #0284c7;
+    --blep-accent-fg: #ffffff;
+    --blep-accent-soft: rgba(14, 165, 233, 0.12);
+    --blep-radius-card: 1rem;
+  }
+
+  .dark {
+    --blep-bg: #020617;
+    --blep-surface: #0f172a;
+    --blep-surface-subtle: #0f172a;
+    --blep-fg: #f1f5f9;
+    --blep-fg-muted: #94a3b8;
+    --blep-border: #1e293b;
+    --blep-accent: #38bdf8;
+    --blep-accent-hover: #0ea5e9;
+    --blep-accent-fg: #082f49;
+    --blep-accent-soft: rgba(56, 189, 248, 0.15);
+  }
+
+  .font-emoji {
+    font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Кастомний колір фону та шрифту з налаштувань вигляду */
+html[data-custom-bg="true"] body,
+html[data-custom-bg="true"] .blep-app-canvas {
+  background-color: var(--blep-bg);
+}
+
+html[data-custom-bg="true"] .blep-sticky-bar {
+  background-color: color-mix(in srgb, var(--blep-bg) 90%, transparent);
+}
+
+html[data-custom-bg="true"][data-custom-bg-dark="true"] .blep-app-canvas .border-slate-200 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html[data-custom-fg="true"] .blep-app-canvas,
+html[data-custom-fg="true"] .blep-app-canvas .text-slate-900,
+html[data-custom-fg="true"] .blep-app-canvas .text-slate-800,
+html[data-custom-fg="true"] .blep-app-canvas .text-slate-700,
+html[data-custom-fg="true"].dark .blep-app-canvas .dark\:text-slate-100,
+html[data-custom-fg="true"].dark .blep-app-canvas .dark\:text-slate-200,
+html[data-custom-fg="true"].dark .blep-app-canvas .dark\:text-slate-300,
+html[data-custom-fg="true"].dark .blep-app-canvas .dark\:text-white {
+  color: var(--blep-fg);
+}
+
+html[data-custom-fg="true"] .blep-app-canvas .text-slate-500,
+html[data-custom-fg="true"] .blep-app-canvas .text-slate-600 {
+  color: color-mix(in srgb, var(--blep-fg) 68%, transparent);
+}
+
+/* Підтримка CSS-тем (Спільнота / Мої локальні теми) через семантичні змінні */
+html[data-custom-theme="true"] body,
+html[data-custom-theme="true"] .blep-app-canvas {
+  background-color: var(--blep-bg);
+  color: var(--blep-fg);
+}
+
+html[data-custom-theme="true"] .blep-sticky-bar {
+  background-color: color-mix(in srgb, var(--blep-bg) 88%, transparent);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .border-slate-200,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:border-slate-800 {
+  border-color: var(--blep-border);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .bg-white,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:bg-slate-900 {
+  background-color: var(--blep-surface);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .bg-slate-50,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:bg-slate-950 {
+  background-color: var(--blep-surface-subtle);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .text-slate-900,
+html[data-custom-theme="true"] .blep-app-canvas .text-slate-800,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:text-slate-100,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:text-slate-200,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:text-white {
+  color: var(--blep-fg);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .text-slate-500,
+html[data-custom-theme="true"] .blep-app-canvas .text-slate-400,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:text-slate-400 {
+  color: var(--blep-fg-muted);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .bg-sky-500 {
+  background-color: var(--blep-accent);
+  color: var(--blep-accent-fg);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .bg-sky-500:hover,
+html[data-custom-theme="true"] .blep-app-canvas .hover\:bg-sky-600:hover {
+  background-color: var(--blep-accent-hover);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .text-sky-500,
+html[data-custom-theme="true"] .blep-app-canvas .text-sky-600,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:text-sky-400 {
+  color: var(--blep-accent);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .border-sky-500 {
+  border-color: var(--blep-accent);
+}
+
+html[data-custom-theme="true"] .blep-app-canvas .bg-sky-50,
+html[data-custom-theme="true"].dark .blep-app-canvas .dark\:bg-sky-950\/40 {
+  background-color: var(--blep-accent-soft);
+}
+
+/* Міні-екранчик попереднього перегляду тем (ізольований через data-preview-scope) */
+.blep-mini-canvas {
+  background-color: var(--blep-bg);
+  color: var(--blep-fg);
+}
+
+.blep-mini-sidebar {
+  background-color: var(--blep-surface-subtle);
+  border-color: var(--blep-border);
+}
+
+.blep-mini-header {
+  background-color: color-mix(in srgb, var(--blep-bg) 88%, transparent);
+  border-color: var(--blep-border);
+}
+
+.blep-mini-card {
+  background-color: var(--blep-surface);
+  border-color: var(--blep-border);
+}
+
+.blep-mini-fg {
+  background-color: var(--blep-fg);
+}
+
+.blep-mini-muted {
+  background-color: var(--blep-fg-muted);
+}
+
+.blep-mini-accent {
+  background-color: var(--blep-accent);
+  color: var(--blep-accent-fg);
+}
+
+.blep-mini-accent-soft {
+  background-color: var(--blep-accent-soft);
+}
+
+/* Плавні переходи та анімації інтерфейсу */
+@keyframes blepViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blepTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blepFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blepSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blepMessageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blepPop {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blepStoryEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blepModalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blepModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blepDropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: blepViewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tab-enter {
+  animation: blepTabEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: blepFadeIn 180ms ease-out;
+}
+
+.animate-slide-up {
+  animation: blepSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-message-enter {
+  animation: blepMessageEnter 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pop {
+  animation: blepPop 210ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-story-enter {
+  animation: blepStoryEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-modal-backdrop {
+  animation: blepModalBackdrop 160ms ease-out;
+}
+
+.animate-modal-enter {
+  animation: blepModalEnter 210ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-dropdown-enter {
+  animation: blepDropdownEnter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-reduce-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-view-enter,
+  .animate-tab-enter,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-message-enter,
+  .animate-pop,
+  .animate-story-enter,
+  .animate-modal-backdrop,
+  .animate-modal-enter,
+  .animate-dropdown-enter {
+    animation: none;
+  }
+}
+
+/* Custom hidden scrollbar helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Фіксована висота видимого вьюпорта для мобільного чату */
+.blep-viewport-h {
+  height: 100dvh;
+  height: var(--blep-vvh, 100dvh);
+}
